@@ -246,3 +246,9 @@ Thumbs.db
 
 # Render cache
 .render/
+
+# venv
+churn_env/
+
+# egginfo
+*.egg-info/

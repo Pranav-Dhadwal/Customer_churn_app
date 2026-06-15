@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChurnPrediction - Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans">
+    <div class="max-w-5xl mx-auto px-4 py-12">
+        <header class="border-b border-slate-800 pb-8 mb-12 flex justify-between items-center">
+            <div>
+                <h1 class="text-4xl font-extrabold tracking-tight bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent">ChurnPrediction</h1>
+                <p class="text-slate-400 mt-2 text-lg">Identify customer before they are gone</p>
+            </div>
+            <span class="bg-emerald-500/10 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-500/20 shadow-sm">Pipeline Active</span>
+        </header>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="md:col-span-2 space-y-4">
+                <h2 class="text-xl font-bold text-slate-300 mb-2">Operational Pipelines</h2>
+                
+                <a href="/predict" class="block p-6 bg-slate-800 hover:bg-slate-750 border border-slate-700/50 hover:border-teal-500/50 rounded-xl transition duration-200 group shadow-md">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-teal-400 group-hover:text-teal-300">Single Customer Auditing</h3>
+                            <p class="text-slate-400 text-sm mt-1">Manually input profile features to evaluate risk against custom calibrated decision boundaries.</p>
+                        </div>
+                        <span class="text-xl text-slate-500 group-hover:text-teal-400 transition">→</span>
+                    </div>
+                </a>
+
+                <a href="/batch" class="block p-6 bg-slate-800 hover:bg-slate-750 border border-slate-700/50 hover:border-emerald-500/50 rounded-xl transition duration-200 group shadow-md">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-emerald-400 group-hover:text-emerald-300">Batch Dataset Processing</h3>
+                            <p class="text-slate-400 text-sm mt-1">Upload an entire customer roster via CSV. The pipeline processes files sequentially and appends churn results.</p>
+                        </div>
+                        <span class="text-xl text-slate-500 group-hover:text-emerald-400 transition">→</span>
+                    </div>
+                </a>
+
+                <a href="/status" class="block p-6 bg-slate-800 hover:bg-slate-750 border border-slate-700/50 hover:border-purple-500/50 rounded-xl transition duration-200 group shadow-md">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-purple-400 group-hover:text-purple-300">Model Framework Transparency</h3>
+                            <p class="text-slate-400 text-sm mt-1">Inspect details regarding the active champion model, tuned hyperparameters, and the operational threshold.</p>
+                        </div>
+                        <span class="text-xl text-slate-500 group-hover:text-purple-400 transition">→</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-800 p-6 rounded-xl shadow-inner space-y-6">
+                <div>
+                    <h3 class="text-md font-bold text-slate-300 uppercase tracking-wider text-xs">Core Metric Target</h3>
+                    <p class="text-3xl font-black text-teal-400 mt-1">Recall Focus</p>
+                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">The architecture prioritizes reducing False Negatives. Missing a churner costs businesses money; our pipeline hunts down risks aggressively.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+# Virtual environment
+churn_env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+
+# Jupyter notebooks
+*.ipynb
+.ipynb_checkpoints/
+
+# Raw/source data (large files not needed at runtime)
+artifacts/data/Telco_customer_churn.xlsx
+artifacts/data/archive.zip
+
+# Logs (fresh ones will be created at runtime)
+artifacts/logs/
+
+# Git
+.git/
+.gitignore
+
+# Docs
+README.md
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

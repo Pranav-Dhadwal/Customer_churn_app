@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Transparency & Status - ChurnPrediction</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans">
+<div class="max-w-3xl mx-auto px-4 py-12">
+
+    <!-- Nav -->
+    <div class="flex justify-between items-center mb-8">
+        <a href="/" class="text-sm text-purple-400 hover:underline">← Return to Main Dashboard</a>
+        <div class="text-right">
+            <h1 class="text-2xl font-bold text-slate-100">Model Transparency & Status</h1>
+            <p class="text-xs text-slate-500 mt-1">ChurnPrediction</p>
+        </div>
+    </div>
+
+    <!-- Section 1: Champion + Threshold -->
+    <div class="grid md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-slate-800 border border-slate-700/50 rounded-xl p-6">
+            <h3 class="text-xs font-bold text-purple-400 uppercase tracking-wider mb-1">Active Core Champion</h3>
+            <p class="text-3xl font-black text-slate-100 tracking-tight">{{ status.model_type }}</p>
+            <p class="text-xs text-slate-500 mt-4 leading-relaxed">Elected dynamically by the scouting pipeline validation matrix over competing base algorithms.</p>
+        </div>
+        <div class="bg-slate-800 border border-slate-700/50 rounded-xl p-6">
+            <h3 class="text-xs font-bold text-teal-400 uppercase tracking-wider mb-1">Decision Threshold</h3>
+            <p class="text-3xl font-black text-slate-100 tracking-tight">{{ "%.3f"|format(status.threshold) }}</p>
+            <p class="text-xs text-slate-500 mt-4 leading-relaxed">Precision-Recall curve optimized. Targets minimum recall of 85% on minority class.</p>
+        </div>
+    </div>
+
+    <!-- Section 2: Performance Metrics -->
+    <div class="bg-slate-800 border border-slate-700/50 rounded-xl p-6 mb-6">
+        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-700 pb-2 mb-4">Performance Metrics</h4>
+
+        <div class="grid grid-cols-3 md:grid-cols-6 gap-3 mb-5">
+            <div class="bg-slate-900 rounded-lg p-3">
+                <p class="text-xs text-slate-500 uppercase tracking-wider mb-1">Accuracy</p>
+                <p class="text-lg font-bold text-slate-100">{{ "%.1f"|format(status.accuracy * 100) }}%</p>
+            </div>
+            <div class="bg-slate-900 rounded-lg p-3">
+                <p class="text-xs text-slate-500 uppercase tracking-wider mb-1">Precision</p>
+                <p class="text-lg font-bold text-slate-100">{{ "%.1f"|format(status.precision * 100) }}%</p>
+            </div>
+            <div class="bg-slate-900 rounded-lg p-3">
+                <p class="text-xs text-slate-500 uppercase tracking-wider mb-1">Recall</p>
+                <p class="text-lg font-bold text-teal-400">{{ "%.1f"|format(status.test_recall * 100) }}%</p>
+            </div>
+            <div class="bg-slate-900 rounded-lg p-3">
+                <p class="text-xs text-slate-500 uppercase tracking-wider mb-1">F1 Score</p>
+                <p class="text-lg font-bold text-slate-100">{{ "%.1f"|format(status.f1 * 100) }}%</p>
+            </div>
+            <div class="bg-slate-900 rounded-lg p-3">
+                <p class="text-xs text-slate-500 uppercase tracking-wider mb-1">ROC-AUC</p>
+                <p class="text-lg font-bold text-slate-100">{{ "%.3f"|format(status.roc_auc) }}</p>
+            </div>
+            <div class="bg-slate-900 rounded-lg p-3">
+                <p class="text-xs text-slate-500 uppercase tracking-wider mb-1">PR-AUC</p>
+                <p class="text-lg font-bold text-purple-400">{{ "%.3f"|format(status.pr_auc) }}</p>
+            </div>
+        </div>
+
+        <div class="space-y-2">
+            <div class="flex justify-between text-sm py-1 border-b border-slate-700/50">
+                <span class="text-slate-400">Balanced Accuracy</span>
+                <span class="font-mono text-teal-400 font-bold">{{ "%.1f"|format(status.balanced_accuracy * 100) }}%</span>
+            </div>
+            <div class="flex justify-between text-sm py-1 border-b border-slate-700/50">
+                <span class="text-slate-400">MCC (Matthews Correlation Coefficient)</span>
+                <span class="font-mono text-slate-200 font-bold">{{ "%.3f"|format(status.mcc) }}</span>
+            </div>
+            <div class="flex justify-between text-sm py-1 border-b border-slate-700/50">
+                <span class="text-slate-400">Cohen's Kappa</span>
+                <span class="font-mono text-slate-200 font-bold">{{ "%.3f"|format(status.cohen_kappa) }}</span>
+            </div>
+            <div class="flex justify-between text-sm py-1 border-b border-slate-700/50">
+                <span class="text-slate-400">Log Loss</span>
+                <span class="font-mono text-slate-200 font-bold">{{ "%.4f"|format(status.log_loss) }}</span>
+            </div>
+            <div class="flex justify-between text-sm py-1">
+                <span class="text-slate-400">Brier Score</span>
+                <span class="font-mono text-slate-200 font-bold">{{ "%.4f"|format(status.brier_score) }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: Generalization -->
+    <div class="bg-slate-800 border border-slate-700/50 rounded-xl p-6 mb-6">
+        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-700 pb-2 mb-4">Model Reliability & Generalization</h4>
+        <div class="grid md:grid-cols-4 gap-3">
+            <div class="bg-slate-900 rounded-lg p-4">
+                <p class="text-xs text-slate-500 uppercase tracking-wider mb-1">CV Recall (5-fold)</p>
+                <p class="text-2xl font-bold text-teal-400">{{ "%.1f"|format(status.cv_recall * 100) }}%</p>
+                <p class="text-xs text-slate-600 mt-1">avg across folds</p>
+            </div>
+            <div class="bg-slate-900 rounded-lg p-4">
+                <p class="text-xs text-slate-500 uppercase tracking-wider mb-1">Test Recall</p>
+                <p class="text-2xl font-bold text-teal-400">{{ "%.1f"|format(status.test_recall * 100) }}%</p>
+                <p class="text-xs text-slate-600 mt-1">unseen customers</p>
+            </div>
+            <div class="bg-slate-900 rounded-lg p-4">
+                <p class="text-xs text-slate-500 uppercase tracking-wider mb-2">
+                    Overfit Gap
+                    {% set og_pct = (status.overfit_gap * 100)|round(1) %}
+                    {% if og_pct < 3 %}
+                        <span class="ml-1 px-2 py-0.5 bg-emerald-900/60 text-emerald-400 text-xs rounded font-bold">Excellent</span>
+                    {% elif og_pct < 5 %}
+                        <span class="ml-1 px-2 py-0.5 bg-yellow-900/60 text-yellow-400 text-xs rounded font-bold">Good</span>
+                    {% elif og_pct < 8 %}
+                        <span class="ml-1 px-2 py-0.5 bg-orange-900/60 text-orange-400 text-xs rounded font-bold">Acceptable</span>
+                    {% else %}
+                        <span class="ml-1 px-2 py-0.5 bg-red-900/60 text-red-400 text-xs rounded font-bold">Overfit Risk</span>
+                    {% endif %}
+                </p>
+                <p class="text-2xl font-bold text-slate-100">{{ "%.1f"|format(status.overfit_gap * 100) }}%</p>
+                <p class="text-xs text-slate-600 mt-1">train − CV recall</p>
+            </div>
+            <div class="bg-slate-900 rounded-lg p-4">
+                <p class="text-xs text-slate-500 uppercase tracking-wider mb-2">
+                    Generalization Gap
+                    {% set gg_pct = (status.generalization_gap * 100)|round(1) %}
+                    {% if gg_pct < 3 %}
+                        <span class="ml-1 px-2 py-0.5 bg-emerald-900/60 text-emerald-400 text-xs rounded font-bold">Excellent</span>
+                    {% elif gg_pct < 5 %}
+                        <span class="ml-1 px-2 py-0.5 bg-yellow-900/60 text-yellow-400 text-xs rounded font-bold">Good</span>
+                    {% elif gg_pct < 10 %}
+                        <span class="ml-1 px-2 py-0.5 bg-orange-900/60 text-orange-400 text-xs rounded font-bold">Acceptable</span>
+                    {% else %}
+                        <span class="ml-1 px-2 py-0.5 bg-red-900/60 text-red-400 text-xs rounded font-bold">High Drop</span>
+                    {% endif %}
+                </p>
+                <p class="text-2xl font-bold text-slate-100">{{ "%.1f"|format(status.generalization_gap * 100) }}%</p>
+                <p class="text-xs text-slate-600 mt-1">CV − test recall</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4: Business Impact -->
+    <div class="bg-slate-800 border border-slate-700/50 rounded-xl p-6 mb-6">
+        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-700 pb-2 mb-4">Business Impact — Confusion Matrix</h4>
+        <div class="grid grid-cols-2 gap-3 mb-4">
+            <div class="bg-teal-950/60 border border-teal-800/30 rounded-lg p-4">
+                <p class="text-3xl font-black text-teal-400">{{ status.true_positives }}</p>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">Churners Detected</p>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Predicted churn → actually churned. Retention action taken in time.</p>
+            </div>
+            <div class="bg-red-950/60 border border-red-800/30 rounded-lg p-4">
+                <p class="text-3xl font-black text-red-400">{{ status.false_negatives }}</p>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">Missed Churners</p>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Predicted no churn → actually churned. Highest business cost.</p>
+            </div>
+            <div class="bg-amber-950/60 border border-amber-800/30 rounded-lg p-4">
+                <p class="text-3xl font-black text-amber-400">{{ status.false_positives }}</p>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">False Alerts</p>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Predicted churn → stayed. Wasted retention spend.</p>
+            </div>
+            <div class="bg-teal-950/60 border border-teal-800/30 rounded-lg p-4">
+                <p class="text-3xl font-black text-teal-400">{{ status.true_negatives }}</p>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mt-1">Correct Retentions</p>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Predicted no churn → actually stayed. No action needed.</p>
+            </div>
+        </div>
+        <div class="space-y-2">
+            <div class="flex justify-between text-sm py-1 border-b border-slate-700/50">
+                <span class="text-slate-400">Specificity (majority-class recall)</span>
+                <span class="font-mono text-slate-200 font-bold">{{ "%.1f"|format(status.specificity * 100) }}%</span>
+            </div>
+            <div class="flex justify-between text-sm py-1 border-b border-slate-700/50">
+                <span class="text-slate-400">Miss Rate (1 − Recall)</span>
+                <span class="font-mono text-red-400 font-bold">{{ "%.1f"|format(status.miss_rate * 100) }}%</span>
+            </div>
+            <div class="flex justify-between text-sm py-1">
+                <span class="text-slate-400">False Discovery Rate (1 − Precision)</span>
+                <span class="font-mono text-amber-400 font-bold">{{ "%.1f"|format(status.false_discovery_rate * 100) }}%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 5: Feature Importance -->
+    <div class="bg-slate-800 border border-slate-700/50 rounded-xl p-6 mb-6">
+        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-700 pb-2 mb-4">Top Churn Drivers — Feature Importance (Gain)</h4>
+        {% if status.feature_importance %}
+            {% set max_score = status.feature_importance.values()|max %}
+            {% for feat, score in status.feature_importance.items() %}
+            <div class="mb-3">
+                <div class="flex justify-between text-xs mb-1">
+                    <span class="text-slate-300">{{ feat }}</span>
+                    <span class="font-mono text-purple-400 font-bold">{{ "%.0f"|format(score) }}</span>
+                </div>
+                <div class="h-1.5 bg-slate-900 rounded-full overflow-hidden">
+                    {% set raw_width = (score / max_score * 100) %}
+                    {% set bar_width = raw_width if raw_width < 100 else 100 %}
+                    <div class="h-full bg-purple-600 rounded-full" style="width: {{ bar_width }}%"></div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-xs text-slate-500 italic">Feature importance not yet captured. Re-run model_trainer.py to generate.</p>
+        {% endif %}
+    </div>
+
+    <!-- Section 6: Scouting Leaderboard -->
+    <div class="bg-slate-800 border border-slate-700/50 rounded-xl p-6 mb-6">
+        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-700 pb-2 mb-4">Scouting Leaderboard — All Candidates</h4>
+        {% if status.all_models_cv_recall %}
+            {% for name, score in status.all_models_cv_recall.items()|sort(attribute='1', reverse=True) %}
+            <div class="flex justify-between text-sm py-2 border-b border-slate-700/40 last:border-0">
+                <span class="text-slate-400">
+                    {{ name }}
+                    {% if name == status.model_type %}
+                        <span class="ml-2 px-2 py-0.5 bg-emerald-900/60 text-emerald-400 text-xs rounded font-bold">Champion</span>
+                    {% endif %}
+                </span>
+                <span class="font-mono font-bold {% if name == status.model_type %}text-teal-400{% else %}text-slate-300{% endif %}">{{ "%.4f"|format(score) }}</span>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="flex justify-between text-sm">
+                <span class="text-slate-400">Baseline CV Recall</span>
+                <span class="font-mono text-teal-400 font-bold">{{ status.initial_cv_recall }}</span>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Section 7: Metadata + Hyperparams -->
+    <div class="bg-slate-800 border border-slate-700/50 rounded-xl p-6 space-y-6">
+        <div>
+            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-700 pb-2 mb-3">Training Metadata</h4>
+            <div class="space-y-2">
+                <div class="flex justify-between text-sm py-1 border-b border-slate-700/40">
+                    <span class="text-slate-400">CV Folds</span>
+                    <span class="font-mono text-slate-200 font-bold">5 — Stratified</span>
+                </div>
+                <div class="flex justify-between text-sm py-1 border-b border-slate-700/40">
+                    <span class="text-slate-400">Threshold Method</span>
+                    <span class="font-mono text-slate-200 font-bold">Precision-Recall Curve</span>
+                </div>
+                <div class="flex justify-between text-sm py-1 border-b border-slate-700/40">
+                    <span class="text-slate-400">Imbalance Strategy</span>
+                    <span class="font-mono text-slate-200 font-bold">scale_pos_weight = {{ "%.2f"|format(status.best_params.scale_pos_weight) if status.best_params and status.best_params.scale_pos_weight is defined else "N/A" }}</span>
+                </div>
+                <div class="flex justify-between text-sm py-1 border-b border-slate-700/40">
+                    <span class="text-slate-400">Min Recall Target</span>
+                    <span class="font-mono text-slate-200 font-bold">0.85</span>
+                </div>
+                <div class="flex justify-between text-sm py-1 border-b border-slate-700/40">
+                    <span class="text-slate-400">Overfit Tolerance</span>
+                    <span class="font-mono text-slate-200 font-bold">0.08</span>
+                </div>
+                <div class="flex justify-between text-sm py-1">
+                    <span class="text-slate-400">Random State</span>
+                    <span class="font-mono text-slate-200 font-bold">42</span>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-700 pb-2 mb-3">Tuned Hyperparameters</h4>
+            {% if status.best_params %}
+            <pre class="bg-slate-900 border border-slate-800 rounded p-4 text-xs font-mono text-purple-300 overflow-x-auto whitespace-pre-wrap">{{ status.best_params | tojson(indent=2) }}</pre>
+            {% else %}
+            <p class="text-xs text-slate-500 italic">No hyperparameter state captured in current workspace run.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

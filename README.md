@@ -4,7 +4,37 @@ An end-to-end machine learning pipeline for predicting customer churn on Telco d
 
 ---
 
-## Project Structure
+## Live demo
+
+https://churn-predictor-1-5v7x.onrender.com
+
+---
+
+## Tech Stack
+
+### Programming Language
+- Python
+
+### Data Handling
+- Pandas
+- NumPy
+
+### Machine Learning
+- Scikit-Learn
+- XGBoost
+
+### Data Visualization
+- Matplotlib
+- Seaborn
+
+### Deployment & Web Framework
+- Flask
+- Docker
+- Render
+
+---
+
+## Project Architecture
 
 ```
 Customer_churn_project/
@@ -43,7 +73,6 @@ Customer_churn_project/
 ├── Dockerfile                       # Container setup
 ├── requirements.txt                 # Python dependencies
 ├── setup.py                         # Package configuration
-└── template.py                      # Project scaffolding script
 ```
 
 ---
@@ -79,7 +108,7 @@ Phase 4: Model Trainer
 
 ```bash
 # 1. Clone the repository
-git clone <repo-url>
+git clone https://github.com/Pranav-Dhadwal/Customer_churn_app.git
 cd Customer_churn_project
 
 # 2. Create and activate virtual environment
@@ -207,7 +236,8 @@ pip install -r requirements.txt
 
 ## Dataset
 
-**Source:** IBM Telco Customer Churn dataset : Link (https://www.kaggle.com/datasets/yeanzc/telco-customer-churn-ibm-dataset)
+**Source:** IBM Telco Customer Churn Dataset
+https://www.kaggle.com/datasets/yeanzc/telco-customer-churn-ibm-dataset
 **Size:** ~7,000 customers, 33 columns  
 **Target:** `Churn Value` (1 = churned, 0 = retained)  
 **Class imbalance:** ~26% churn rate — handled via `scale_pos_weight` in XGBoost
